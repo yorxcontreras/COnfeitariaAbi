@@ -1,0 +1,172 @@
+:root {
+    --rojo: #D32F2F;
+    --rojo-pastel: #FFCDD2;
+    --rosa: #F06292;
+    --rosa-pastel: #FCE4EC;
+    --texto: #4A4A4A;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    color: var(--texto);
+    background-color: var(--rosa-pastel);
+}
+
+/* Navegación */
+header {
+    background-color: var(--rojo);
+    padding: 1rem 5%;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(rgba(240, 98, 146, 0.2), rgba(240, 98, 146, 0.2)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80');
+    background-size: cover;
+    background-position: center;
+    color: var(--rojo);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+}
+
+/* Catálogo */
+.section-title {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--rojo);
+}
+
+.grid-pasteles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+    text-align: center;
+}
+
+.precio {
+    color: var(--rosa);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+button {
+    background-color: var(--rosa);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: var(--rojo);
+}
+
+/* Comisiones */
+.comisiones-section {
+    background-color: var(--rojo-pastel);
+    padding: 50px 5%;
+    text-align: center;
+}
+
+#form-comision {
+    max-width: 500px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#form-comision input, #form-comision textarea {
+    padding: 12px;
+    border: 1px solid var(--rosa);
+    border-radius: 8px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+}
+
+.pix-box {
+    background: #f0f0f0;
+    padding: 10px;
+    border: 2px dashed var(--rojo);
+    margin: 10px 0;
+    font-family: monospace;
+}
+
+.btn-confirmar {
+    width: 100%;
+    background-color: #4CAF50;
+    margin-top: 20px;
+}

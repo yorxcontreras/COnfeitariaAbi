@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confeitaria Abi | Dulzura a tu puerta</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Confeitaria Abi</div>
+            <ul>
+                <li><a href="#pasteles">Pasteles</a></li>
+                <li><a href="#comisiones">Pedidos Especiales</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Hecho con amor, horneado para ti</h1>
+        <p>Elige tu favorito y recíbelo en casa.</p>
+    </section>
+
+    <main id="pasteles">
+        <h2 class="section-title">Nuestros Pasteles</h2>
+        <div class="grid-pasteles">
+            <div class="card">
+                <img src="https://via.placeholder.com/300x200" alt="Pastel de Fresa">
+                <div class="info">
+                    <h3>Red Velvet Abi</h3>
+                    <p class="precio">R$ 85,00</p>
+                    <button onclick="abrirModal('Red Velvet Abi', 85)">Comprar Ahora</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/300x200" alt="Pastel Chocolate">
+                <div class="info">
+                    <h3>Chocolate Intenso</h3>
+                    <p class="precio">R$ 70,00</p>
+                    <button onclick="abrirModal('Chocolate Intenso', 70)">Comprar Ahora</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/300x200" alt="Pastel Vainilla">
+                <div class="info">
+                    <h3>Clásico Vainilla-Rosa</h3>
+                    <p class="precio">R$ 60,00</p>
+                    <button onclick="abrirModal('Clásico Vainilla-Rosa', 60)">Comprar Ahora</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="comisiones" class="comisiones-section">
+        <h2>¿Deseas algo único?</h2>
+        <p>Pide una comisión personalizada para tus eventos especiales.</p>
+        <form id="form-comision">
+            <input type="text" placeholder="Tu Nombre" required>
+            <textarea placeholder="Describe el pastel de tus sueños (sabor, temática, tamaño)..." rows="4" required></textarea>
+            <button type="submit" class="btn-comision">Solicitar Presupuesto</button>
+        </form>
+    </section>
+
+    <div id="modalCompra" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2 id="modal-titulo">Finalizar Pedido</h2>
+            <form id="checkout-form">
+                <div class="paso">
+                    <h3>1. Método de Entrega</h3>
+                    <label><input type="radio" name="entrega" value="envio" checked> Envío a domicilio</label>
+                    <label><input type="radio" name="entrega" value="reserva"> Reserva (Retiro en local)</label>
+                    <input type="text" id="direccion" placeholder="Dirección de entrega" required style="margin-top:10px;">
+                </div>
+
+                <div class="paso">
+                    <h3>2. Pago via PIX</h3>
+                    <p>Escanea el código o usa la llave aleatoria abajo:</p>
+                    <div class="pix-box">LLAVE-PIX-ABI-123456</div>
+                </div>
+
+                <div class="paso">
+                    <h3>3. Confirmación</h3>
+                    <p>Total a pagar: <strong id="total-pago"></strong></p>
+                    <button type="button" class="btn-confirmar" onclick="confirmarCompra()">Confirmar Compra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Confeitaria Abi - Dulces momentos.</p>
+    </footer>
+
+    <script>
+        function abrirModal(nombre, precio) {
+            document.getElementById('modalCompra').style.display = "block";
+            document.getElementById('modal-titulo').innerText = "Comprar: " + nombre;
+            document.getElementById('total-pago').innerText = "R$ " + precio;
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalCompra').style.display = "none";
+        }
+
+        function confirmarCompra() {
+            alert("¡Pedido recibido! Procesa el PIX y envía el comprobante por WhatsApp.");
+            cerrarModal();
+        }
+    </script>
+</body>
+</html>
