@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confeitaria Abi | Dulzura a tu puerta</title>
+    <title>Confeitaria Abi | Pedidos Personalizados</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -13,104 +13,116 @@
         <nav>
             <div class="logo">Confeitaria Abi</div>
             <ul>
-                <li><a href="#pasteles">Pasteles</a></li>
-                <li><a href="#comisiones">Pedidos Especiales</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#pasteles">Catálogo</a></li>
+                <li><a href="#">Inicio</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="hero">
-        <h1>Hecho con amor, horneado para ti</h1>
-        <p>Elige tu favorito y recíbelo en casa.</p>
+        <h1>Confeitaria Abi</h1>
+        <p>Elige una base y personalízala a tu gusto</p>
     </section>
 
     <main id="pasteles">
-        <h2 class="section-title">Nuestros Pasteles</h2>
-        <div class="grid-pasteles">
-            <div class="card">
-                <img src="https://via.placeholder.com/300x200" alt="Pastel de Fresa">
-                <div class="info">
-                    <h3>Red Velvet Abi</h3>
-                    <p class="precio">R$ 85,00</p>
-                    <button onclick="abrirModal('Red Velvet Abi', 85)">Comprar Ahora</button>
-                </div>
+        <h2 class="section-title">Nuestras 12 Especialidades</h2>
+        <div class="grid-pasteles" id="contenedor-pasteles">
             </div>
-            <div class="card">
-                <img src="https://via.placeholder.com/300x200" alt="Pastel Chocolate">
-                <div class="info">
-                    <h3>Chocolate Intenso</h3>
-                    <p class="precio">R$ 70,00</p>
-                    <button onclick="abrirModal('Chocolate Intenso', 70)">Comprar Ahora</button>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://via.placeholder.com/300x200" alt="Pastel Vainilla">
-                <div class="info">
-                    <h3>Clásico Vainilla-Rosa</h3>
-                    <p class="precio">R$ 60,00</p>
-                    <button onclick="abrirModal('Clásico Vainilla-Rosa', 60)">Comprar Ahora</button>
-                </div>
-            </div>
-        </div>
     </main>
-
-    <section id="comisiones" class="comisiones-section">
-        <h2>¿Deseas algo único?</h2>
-        <p>Pide una comisión personalizada para tus eventos especiales.</p>
-        <form id="form-comision">
-            <input type="text" placeholder="Tu Nombre" required>
-            <textarea placeholder="Describe el pastel de tus sueños (sabor, temática, tamaño)..." rows="4" required></textarea>
-            <button type="submit" class="btn-comision">Solicitar Presupuesto</button>
-        </form>
-    </section>
 
     <div id="modalCompra" class="modal">
         <div class="modal-content">
             <span class="close" onclick="cerrarModal()">&times;</span>
-            <h2 id="modal-titulo">Finalizar Pedido</h2>
-            <form id="checkout-form">
-                <div class="paso">
-                    <h3>1. Método de Entrega</h3>
-                    <label><input type="radio" name="entrega" value="envio" checked> Envío a domicilio</label>
-                    <label><input type="radio" name="entrega" value="reserva"> Reserva (Retiro en local)</label>
-                    <input type="text" id="direccion" placeholder="Dirección de entrega" required style="margin-top:10px;">
+            
+            <div class="tabs-header">
+                <div class="tab-step active" id="t1">1. Comisiones</div>
+                <div class="tab-step" id="t2">2. Envío</div>
+                <div class="tab-step" id="t3">3. Pago</div>
+            </div>
+
+            <form id="form-configurador">
+                <div class="tab-pane active" id="paso1">
+                    <h3 id="nombre-pastel-sel">Personaliza tu pastel</h3>
+                    <div class="opciones-comision">
+                        <label>
+                            <span>Tipo de Crema (+R$ 10)</span>
+                            <select class="calc" id="crema">
+                                <option value="0">Chantilly (Base)</option>
+                                <option value="10">Buttercream</option>
+                                <option value="10">Ganache de Chocolate</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Relleno Especial (+R$ 15)</span>
+                            <select class="calc" id="relleno">
+                                <option value="0">Ninguno</option>
+                                <option value="15">Frutos Rojos</option>
+                                <option value="15">Dulce de Leche</option>
+                                <option value="15">Nutella</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Decoración con Flores (+R$ 20)</span>
+                            <input type="checkbox" class="calc" value="20" id="extra1">
+                        </label>
+
+                        <label>
+                            <span>Topper Personalizado (+R$ 12)</span>
+                            <input type="checkbox" class="calc" value="12" id="extra2">
+                        </label>
+
+                        <label>
+                            <span>Baño de Oro Comestible (+R$ 25)</span>
+                            <input type="checkbox" class="calc" value="25" id="extra3">
+                        </label>
+
+                        <label>
+                            <span>Fruta Fresca Extra (+R$ 10)</span>
+                            <input type="checkbox" class="calc" value="10" id="extra4">
+                        </label>
+                    </div>
+                    <button type="button" class="btn-next" onclick="cambiarPaso(2)">Siguiente: Datos de Envío</button>
                 </div>
 
-                <div class="paso">
-                    <h3>2. Pago via PIX</h3>
-                    <p>Escanea el código o usa la llave aleatoria abajo:</p>
-                    <div class="pix-box">LLAVE-PIX-ABI-123456</div>
+                <div class="tab-pane" id="paso2">
+                    <h3>Datos de Entrega</h3>
+                    <div class="opciones-comision">
+                        <label>
+                            <span>Método</span>
+                            <select id="metodo-entrega">
+                                <option value="envio">Envío a domicilio</option>
+                                <option value="reserva">Retiro en local</option>
+                            </select>
+                        </label>
+                        <input type="text" placeholder="Dirección completa" class="input-text" required>
+                    </div>
+                    <button type="button" class="btn-next" onclick="cambiarPaso(3)">Siguiente: Finalizar</button>
                 </div>
 
-                <div class="paso">
-                    <h3>3. Confirmación</h3>
-                    <p>Total a pagar: <strong id="total-pago"></strong></p>
-                    <button type="button" class="btn-confirmar" onclick="confirmarCompra()">Confirmar Compra</button>
+                <div class="tab-pane" id="paso3">
+                    <h3>Confirmación y Pago</h3>
+                    <div class="resumen-total">
+                        <p>Precio Base: <span id="p-base">R$ 0</span></p>
+                        <p>Comisiones: <span id="p-extra">R$ 0</span></p>
+                        <hr>
+                        <h4>Total Final: <span id="p-total">R$ 0</span></h4>
+                    </div>
+                    <div class="pix-area">
+                        <p>Pago vía PIX (Copia la llave):</p>
+                        <div class="pix-box">LLAVE-PIX-CONFEITARIA-ABI-2026</div>
+                    </div>
+                    <button type="button" class="btn-confirmar" onclick="finalizarPedido()">Confirmar Pedido</button>
                 </div>
             </form>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Confeitaria Abi - Dulces momentos.</p>
+        <p>&copy; 2026 Confeitaria Abi - Proyecto de Ingeniería de Software</p>
     </footer>
 
-    <script>
-        function abrirModal(nombre, precio) {
-            document.getElementById('modalCompra').style.display = "block";
-            document.getElementById('modal-titulo').innerText = "Comprar: " + nombre;
-            document.getElementById('total-pago').innerText = "R$ " + precio;
-        }
-
-        function cerrarModal() {
-            document.getElementById('modalCompra').style.display = "none";
-        }
-
-        function confirmarCompra() {
-            alert("¡Pedido recibido! Procesa el PIX y envía el comprobante por WhatsApp.");
-            cerrarModal();
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
