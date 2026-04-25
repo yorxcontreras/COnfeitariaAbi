@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confeitaria Abi | Pedidos Personalizados</title>
+    <title>Confeitaria Abi | Dulzura Personalizada</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -13,18 +13,21 @@
         <nav>
             <div class="logo">Confeitaria Abi</div>
             <ul>
-                <li><a href="#pasteles">Catálogo</a></li>
-                <li><a href="#">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="hero">
-        <h1>Confeitaria Abi</h1>
-        <p>Elige una base y personalízala a tu gusto</p>
+        <div class="hero-content">
+            <h1>Dulzura en cada capa</h1>
+            <p>Elige tu base favorita y personalízala para tu momento especial.</p>
+            <a href="#catalogo" class="btn-hero">Ver Catálogo</a>
+        </div>
     </section>
 
-    <main id="pasteles">
+    <main id="catalogo">
         <h2 class="section-title">Nuestras 12 Especialidades</h2>
         <div class="grid-pasteles" id="contenedor-pasteles">
             </div>
@@ -35,14 +38,18 @@
             <span class="close" onclick="cerrarModal()">&times;</span>
             
             <div class="tabs-header">
-                <div class="tab-step active" id="t1">1. Comisiones</div>
+                <div class="tab-step active" id="t1">1. Personalizar</div>
                 <div class="tab-step" id="t2">2. Envío</div>
                 <div class="tab-step" id="t3">3. Pago</div>
             </div>
 
             <form id="form-configurador">
                 <div class="tab-pane active" id="paso1">
-                    <h3 id="nombre-pastel-sel">Personaliza tu pastel</h3>
+                    <div class="modal-header-personalizar">
+                        <img src="" id="modal-img-pastel" alt="Pastel Seleccionado">
+                        <h3 id="nombre-pastel-sel">Personaliza tu pastel</h3>
+                    </div>
+                    
                     <div class="opciones-comision">
                         <label>
                             <span>Tipo de Crema (+R$ 10)</span>
@@ -83,11 +90,11 @@
                             <input type="checkbox" class="calc" value="10" id="extra4">
                         </label>
                     </div>
-                    <button type="button" class="btn-next" onclick="cambiarPaso(2)">Siguiente: Datos de Envío</button>
+                    <button type="button" class="btn-next" onclick="cambiarPaso(2)">Siguiente: Datos de Envío ✨</button>
                 </div>
 
                 <div class="tab-pane" id="paso2">
-                    <h3>Datos de Entrega</h3>
+                    <h3>Datos de Entrega 🚚</h3>
                     <div class="opciones-comision">
                         <label>
                             <span>Método</span>
@@ -96,13 +103,15 @@
                                 <option value="reserva">Retiro en local</option>
                             </select>
                         </label>
-                        <input type="text" placeholder="Dirección completa" class="input-text" required>
+                        <input type="text" placeholder="Tu Nombre Completo" class="input-text" required>
+                        <input type="text" placeholder="Dirección completa de entrega" class="input-text" required>
+                        <input type="tel" placeholder="Teléfono de contacto" class="input-text" required>
                     </div>
-                    <button type="button" class="btn-next" onclick="cambiarPaso(3)">Siguiente: Finalizar</button>
+                    <button type="button" class="btn-next" onclick="cambiarPaso(3)">Siguiente: Finalizar 💖</button>
                 </div>
 
                 <div class="tab-pane" id="paso3">
-                    <h3>Confirmación y Pago</h3>
+                    <h3>Confirmación y Pago 💳</h3>
                     <div class="resumen-total">
                         <p>Precio Base: <span id="p-base">R$ 0</span></p>
                         <p>Comisiones: <span id="p-extra">R$ 0</span></p>
@@ -110,17 +119,18 @@
                         <h4>Total Final: <span id="p-total">R$ 0</span></h4>
                     </div>
                     <div class="pix-area">
-                        <p>Pago vía PIX (Copia la llave):</p>
+                        <p>Pago vía PIX (Copia la llave y envía comprobante):</p>
                         <div class="pix-box">LLAVE-PIX-CONFEITARIA-ABI-2026</div>
                     </div>
-                    <button type="button" class="btn-confirmar" onclick="finalizarPedido()">Confirmar Pedido</button>
+                    <button type="button" class="btn-confirmar" onclick="finalizarPedido()">Confirmar y Enviar Pedido ⭐</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Confeitaria Abi - Proyecto de Ingeniería de Software</p>
+    <footer id="contacto">
+        <p>Siguenos en: Instagram @ConfeitariaAbi</p>
+        <p>&copy; 2026 Confeitaria Abi - Dulzura que encanta.</p>
     </footer>
 
     <script src="script.js"></script>
